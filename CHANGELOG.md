@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.1
+
+- **No flash on a quick tap.** Like the game's ping wheel, the menu now waits 0.15 seconds before appearing (the same delay Blizzard uses). A quick tap marks Skull without the menu popping up and blocking your view; hold a little longer to see the full menu.
+
 ## 1.3.0
 
 - **Default set in a group.** New setting in the minimap settings window: choose whether the menu starts on raid markers or ground markers while you're in a party or raid. Joining a group switches to your choice, and the 5-minute idle reset returns to it. On your own it's always raid markers.

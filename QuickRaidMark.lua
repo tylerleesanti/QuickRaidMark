@@ -411,6 +411,15 @@ local OPEN_TIME   = 0.30 -- seconds for the whole opening
 local RING_DELAY  = 0.25 -- fraction of OPEN_TIME before the ring starts to appear
 local RING_START  = 0.60 -- the ring starts at this fraction of its full radius
 local openElapsed = OPEN_TIME
+
+-- Like Blizzard's ping wheel, the menu stays invisible for a moment after
+-- the key goes down, so a quick tap marks Skull without the menu flashing up
+-- and blocking your view. Same delay the game uses for its ping wheel
+-- (PingRadialKeyDownDuration in Blizzard_PingUI). The menu is already open
+-- (just see-through) during this time, so pointing and number keys work as
+-- usual; the opening animation starts once it ends.
+local SHOW_DELAY = 0.15
+local showWait = 0 -- seconds left before the menu becomes visible
 local menuX, menuY -- where the menu was last shown, for the confirmation pulse
 
 local function EaseOut(t)
@@ -473,7 +482,12 @@ local function ApplyMode(ground)
 end
 
 menu:SetScript("OnUpdate", function(self, elapsed)
-	if openElapsed < OPEN_TIME then
+	if showWait > 0 then
+		showWait = showWait - elapsed
+		if showWait <= 0 then
+			self:SetAlpha(1) -- the opening animation starts on the next frame
+		end
+	elseif openElapsed < OPEN_TIME then
 		openElapsed = openElapsed + elapsed
 		ApplyOpen(math.min(1, openElapsed / OPEN_TIME))
 	end
@@ -500,6 +514,8 @@ menu:HookScript("OnShow", function(self)
 	menuOpenedAt = GetTime()
 	openElapsed = 0
 	ApplyOpen(0)
+	showWait = SHOW_DELAY
+	self:SetAlpha(0) -- invisible until SHOW_DELAY has passed
 	-- (re)start the ground circles' breathing, in case it stopped while hidden
 	if groundMode then
 		for _, s in ipairs(slots) do ShowGroundPool(s.pool, true) end

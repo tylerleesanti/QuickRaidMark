@@ -10,7 +10,7 @@ Bind a key under **Options → Keybindings → AddOns → QuickRaidMark → "Qui
 
 - **Hold the key** to open the menu at your cursor.
 - **Point at a marker and release** to mark your target.
-- **Quick tap** (release without moving) marks **Skull**, which sits in the centre.
+- **Quick tap** (release without moving) marks **Skull**, which sits in the centre. Like the game's ping wheel, the menu only appears after the key has been held for 0.15 seconds, so a quick tap doesn't flash it on screen.
 - **Bottom slot (red X)** clears the target's marker.
 - **Number keys** while the menu is open mark the unit **under your mouse** (or your target, if the mouse isn't over a unit) and keep the menu open. Keep holding the menu key, point at one mob after another and press a number for each, then release the key to close the menu. Releasing after using number keys only closes the menu.
   1 Skull, 2 Cross, 3 Square, 4 Moon, 5 Triangle, 6 Diamond, 7 Circle, 8 Star, 9 clear.
